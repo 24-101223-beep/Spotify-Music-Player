@@ -1,0 +1,29 @@
+#include "Song.h"
+#include "glopal.h"
+
+Song::Song() {}
+
+Song::Song(string n, string a) {
+	Name = n;
+	Artist = a;
+	id = idcounter++;
+}
+
+Song::Song(string n, string a, int co) {
+	Name = n;
+	Artist = a;
+	id = idcounter++;
+	mostcount = co;
+}
+
+int Song::getid() { return id; }
+string Song::getartist() { return Artist; }
+string Song::getname() { return Name; }
+
+void Song::displaysong() {
+	cout << "Name: " << Name
+		<< " ,Artist:  " << Artist
+		<< " ,Id:  " << id
+		<< ",count: " << mostcount
+		<< ",recent:" << recentlyplayed << endl;
+}
